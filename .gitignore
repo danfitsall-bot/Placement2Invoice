@@ -1,0 +1,27 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/routers/__pycache__/
+backend/app/services/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Secrets and database
+backend/.env
+backend/placements.db
+backend/storage/tokens/
+backend/storage/uploads/
+backend/storage/invoices/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Local env
+frontend/.env.local
+frontend/.env
+
+# OS
+.DS_Store
+Thumbs.db

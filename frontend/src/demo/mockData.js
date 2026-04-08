@@ -1,0 +1,135 @@
+export const DEMO_PLACEMENTS = [
+  {
+    id: 1,
+    candidate_name: "Sarah Chen",
+    client_company: "TechCorp Australia",
+    job_title: "Senior Software Developer",
+    invoice_amount: "15000.00",
+    start_date: "2026-04-14",
+    client_contact_name: "Mark Thompson",
+    client_contact_email: "mark.thompson@techcorp.com.au",
+    payment_terms: "Net 30",
+    status: "email_sent",
+    invoice_number: "INV-2026-0001",
+    invoice_pdf_path: "/storage/invoices/INV-2026-0001.pdf",
+    xero_invoice_id: "a3f1c2d4-e5b6-7890-abcd-ef1234567890",
+    gmail_draft_id: null,
+    email_sent_at: "2026-04-08T09:15:00",
+    created_at: "2026-04-08T08:00:00",
+    source_file: "April_Placements.xlsx",
+  },
+  {
+    id: 2,
+    candidate_name: "James Wilson",
+    client_company: "BuildCo Group",
+    job_title: "Project Manager",
+    invoice_amount: "12500.00",
+    start_date: "2026-04-21",
+    client_contact_name: "Rachel Kim",
+    client_contact_email: "rkim@buildcogroup.com",
+    payment_terms: "Net 14",
+    status: "xero_pushed",
+    invoice_number: "INV-2026-0002",
+    invoice_pdf_path: "/storage/invoices/INV-2026-0002.pdf",
+    xero_invoice_id: "b4e2d3f5-f6c7-8901-bcde-fg2345678901",
+    gmail_draft_id: null,
+    email_sent_at: null,
+    created_at: "2026-04-08T08:05:00",
+    source_file: "April_Placements.xlsx",
+  },
+  {
+    id: 3,
+    candidate_name: "Priya Patel",
+    client_company: "FinanceGroup Ltd",
+    job_title: "Chief Financial Officer",
+    invoice_amount: "22000.00",
+    start_date: "2026-05-01",
+    client_contact_name: "David Nguyen",
+    client_contact_email: "d.nguyen@financegroup.com.au",
+    payment_terms: "Net 30",
+    status: "invoice_generated",
+    invoice_number: "INV-2026-0003",
+    invoice_pdf_path: "/storage/invoices/INV-2026-0003.pdf",
+    xero_invoice_id: null,
+    gmail_draft_id: null,
+    email_sent_at: null,
+    created_at: "2026-04-08T08:10:00",
+    source_file: "April_Placements.xlsx",
+  },
+  {
+    id: 4,
+    candidate_name: "Tom Bradley",
+    client_company: "RetailChain Pty Ltd",
+    job_title: "Store Manager",
+    invoice_amount: "8000.00",
+    start_date: "2026-04-28",
+    client_contact_name: "Sandra Lee",
+    client_contact_email: "sandra.lee@retailchain.com",
+    payment_terms: "Net 30",
+    status: "draft",
+    invoice_number: null,
+    invoice_pdf_path: null,
+    xero_invoice_id: null,
+    gmail_draft_id: null,
+    email_sent_at: null,
+    created_at: "2026-04-08T08:15:00",
+    source_file: "April_Placements.xlsx",
+  },
+  {
+    id: 5,
+    candidate_name: "Lisa Nguyen",
+    client_company: "MedHealth Services",
+    job_title: "Nurse Unit Manager",
+    invoice_amount: "11000.00",
+    start_date: "2026-04-22",
+    client_contact_name: "Peter Walsh",
+    client_contact_email: "p.walsh@medhealth.com.au",
+    payment_terms: "Net 14",
+    status: "draft",
+    invoice_number: null,
+    invoice_pdf_path: null,
+    xero_invoice_id: null,
+    gmail_draft_id: null,
+    email_sent_at: null,
+    created_at: "2026-04-08T08:20:00",
+    source_file: "April_Placements.xlsx",
+  },
+]
+
+export const DEMO_AGENCY = {
+  id: 1,
+  agency_name: "Strive Recruitment",
+  agency_address: "Level 5, 123 Collins Street, Melbourne VIC 3000",
+  agency_abn: "12 345 678 901",
+  agency_email: "invoices@striverecruitment.com.au",
+  agency_phone: "+61 3 9000 0000",
+  bank_account_name: "Strive Recruitment Pty Ltd",
+  bank_bsb: "063-000",
+  bank_account_number: "10234567",
+  gst_rate: 0.10,
+  invoice_counter: 6,
+  logo_path: "",
+}
+
+export const DEMO_EMAIL_DRAFT = (placement) => ({
+  draft_id: "demo-draft-123",
+  to: placement.client_contact_email,
+  subject: `Invoice ${placement.invoice_number} — Placement of ${placement.candidate_name}`,
+  body: `Dear ${placement.client_contact_name || placement.client_company},
+
+Please find attached invoice ${placement.invoice_number} for the successful placement of ${placement.candidate_name} as ${placement.job_title} at ${placement.client_company}, commencing ${new Date(placement.start_date).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}.
+
+Invoice Details:
+  Invoice Number: ${placement.invoice_number}
+  Amount Due:     $${(Number(placement.invoice_amount) * 1.1).toLocaleString('en-AU', { minimumFractionDigits: 2 })} (inc. GST)
+  Payment Terms:  ${placement.payment_terms}
+
+Please use the invoice number as your payment reference.
+
+If you have any questions, please don't hesitate to contact us.
+
+Kind regards,
+Strive Recruitment
+invoices@striverecruitment.com.au`,
+  attachment_name: `${placement.invoice_number}.pdf`,
+})

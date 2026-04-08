@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 20mm 20mm 20mm;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10pt;
+    color: #1a1a1a;
+    line-height: 1.5;
+  }
+
+  /* ── Header ─────────────────────────── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #1d4ed8;
+    margin-bottom: 24px;
+  }
+
+  .agency-block { max-width: 55%; }
+
+  .agency-name {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-bottom: 4px;
+  }
+
+  .agency-details {
+    font-size: 8.5pt;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .invoice-meta {
+    text-align: right;
+    min-width: 200px;
+  }
+
+  .invoice-title {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .invoice-meta table {
+    margin-left: auto;
+    border-collapse: collapse;
+  }
+
+  .invoice-meta td {
+    padding: 1px 0 1px 12px;
+    font-size: 9pt;
+  }
+
+  .invoice-meta td:first-child {
+    color: #777;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .invoice-meta td:last-child {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  /* ── Bill To ─────────────────────────── */
+  .bill-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .bill-box {
+    flex: 1;
+    max-width: 48%;
+  }
+
+  .section-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1d4ed8;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #dbeafe;
+    padding-bottom: 3px;
+  }
+
+  .bill-box p {
+    font-size: 9.5pt;
+    line-height: 1.7;
+  }
+
+  /* ── Line Items Table ─────────────────── */
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  .items-table thead tr {
+    background-color: #1d4ed8;
+    color: white;
+  }
+
+  .items-table thead th {
+    padding: 8px 10px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    text-align: left;
+    letter-spacing: 0.5px;
+  }
+
+  .items-table thead th:last-child,
+  .items-table thead th:nth-last-child(2),
+  .items-table thead th:nth-last-child(3) {
+    text-align: right;
+  }
+
+  .items-table tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .items-table tbody tr:nth-child(even) {
+    background-color: #f8faff;
+  }
+
+  .items-table tbody td {
+    padding: 10px 10px;
+    font-size: 9.5pt;
+    vertical-align: top;
+  }
+
+  .items-table tbody td:last-child,
+  .items-table tbody td:nth-last-child(2),
+  .items-table tbody td:nth-last-child(3) {
+    text-align: right;
+  }
+
+  .item-description { font-weight: 600; }
+  .item-detail { font-size: 8.5pt; color: #555; margin-top: 2px; }
+
+  /* ── Totals ───────────────────────────── */
+  .totals-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 28px;
+  }
+
+  .totals-table {
+    width: 260px;
+    border-collapse: collapse;
+  }
+
+  .totals-table td {
+    padding: 5px 10px;
+    font-size: 9.5pt;
+  }
+
+  .totals-table td:first-child { color: #555; }
+  .totals-table td:last-child { text-align: right; font-weight: 600; }
+
+  .totals-table tr.total-row {
+    border-top: 2px solid #1d4ed8;
+    background-color: #eff6ff;
+  }
+
+  .totals-table tr.total-row td {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1d4ed8;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* ── Payment Details ──────────────────── */
+  .payment-section {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .payment-box {
+    flex: 1;
+    background: #f8faff;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  .payment-box .section-label { margin-bottom: 10px; }
+
+  .payment-box table { width: 100%; border-collapse: collapse; }
+  .payment-box td { padding: 3px 0; font-size: 9pt; }
+  .payment-box td:first-child { color: #777; width: 45%; }
+  .payment-box td:last-child { font-weight: 600; }
+
+  /* ── Footer ───────────────────────────── */
+  .footer {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 8pt;
+    color: #999;
+  }
+
+  .due-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 8pt;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ───────────────────────────────────────── -->
+<div class="header">
+  <div class="agency-block">
+    {% if agency.logo_path %}
+    <img src="{{ agency.logo_path }}" alt="{{ agency.agency_name }}" style="max-height:48px; margin-bottom:8px; display:block;">
+    {% endif %}
+    <div class="agency-name">{{ agency.agency_name }}</div>
+    <div class="agency-details">
+      {% if agency.agency_address %}{{ agency.agency_address }}<br>{% endif %}
+      {% if agency.agency_email %}{{ agency.agency_email }}<br>{% endif %}
+      {% if agency.agency_phone %}{{ agency.agency_phone }}<br>{% endif %}
+      {% if agency.agency_abn %}ABN: {{ agency.agency_abn }}{% endif %}
+    </div>
+  </div>
+
+  <div class="invoice-meta">
+    <div class="invoice-title">INVOICE</div>
+    <table>
+      <tr><td>Invoice #</td><td>{{ invoice_number }}</td></tr>
+      <tr><td>Date</td><td>{{ invoice_date }}</td></tr>
+      <tr><td>Due Date</td><td>{{ due_date }} <span class="due-badge">{{ payment_terms }}</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ── BILL TO ─────────────────────────────────────── -->
+<div class="bill-section">
+  <div class="bill-box">
+    <div class="section-label">Bill To</div>
+    <p>
+      {% if placement.client_contact_name %}<strong>{{ placement.client_contact_name }}</strong><br>{% endif %}
+      {{ placement.client_company }}<br>
+      {{ placement.client_contact_email }}
+    </p>
+  </div>
+</div>
+
+<!-- ── LINE ITEMS ──────────────────────────────────── -->
+<table class="items-table">
+  <thead>
+    <tr>
+      <th style="width:60%">Description</th>
+      <th>Qty</th>
+      <th>Unit Price</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <div class="item-description">Recruitment / Placement Fee</div>
+        <div class="item-detail">
+          Candidate: {{ placement.candidate_name }}<br>
+          Role: {{ placement.job_title or 'N/A' }}<br>
+          Commencement: {{ placement.start_date.strftime('%d %B %Y') if placement.start_date else 'TBC' }}
+        </div>
+      </td>
+      <td>1</td>
+      <td>{{ amount_ex_gst_fmt }}</td>
+      <td>{{ amount_ex_gst_fmt }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ── TOTALS ──────────────────────────────────────── -->
+<div class="totals-section">
+  <table class="totals-table">
+    <tr>
+      <td>Subtotal (ex GST)</td>
+      <td>{{ amount_ex_gst_fmt }}</td>
+    </tr>
+    {% if gst_rate > 0 %}
+    <tr>
+      <td>GST ({{ (gst_rate * 100) | int }}%)</td>
+      <td>{{ gst_amount_fmt }}</td>
+    </tr>
+    {% endif %}
+    <tr class="total-row">
+      <td>TOTAL DUE</td>
+      <td>{{ total_amount_fmt }}</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ── PAYMENT DETAILS ─────────────────────────────── -->
+{% if agency.bank_account_name or agency.bank_bsb %}
+<div class="payment-section">
+  <div class="payment-box">
+    <div class="section-label">Payment Details</div>
+    <table>
+      {% if agency.bank_account_name %}<tr><td>Account Name</td><td>{{ agency.bank_account_name }}</td></tr>{% endif %}
+      {% if agency.bank_bsb %}<tr><td>BSB</td><td>{{ agency.bank_bsb }}</td></tr>{% endif %}
+      {% if agency.bank_account_number %}<tr><td>Account Number</td><td>{{ agency.bank_account_number }}</td></tr>{% endif %}
+      <tr><td>Reference</td><td>{{ invoice_number }}</td></tr>
+    </table>
+  </div>
+  <div class="payment-box">
+    <div class="section-label">Notes</div>
+    <p style="font-size:9pt; color:#555;">
+      Please use <strong>{{ invoice_number }}</strong> as your payment reference.<br>
+      Payment is due within {{ payment_terms_days }} days of invoice date.<br><br>
+      Thank you for your business.
+    </p>
+  </div>
+</div>
+{% endif %}
+
+<!-- ── FOOTER ──────────────────────────────────────── -->
+<div class="footer">
+  {{ agency.agency_name }} &mdash; {{ invoice_number }} &mdash; Generated {{ invoice_date }}
+</div>
+
+</body>
+</html>
