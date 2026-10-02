@@ -5,6 +5,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
+    # Auth
+    api_key: str = ""
+
     # Xero
     xero_client_id: str = ""
     xero_client_secret: str = ""

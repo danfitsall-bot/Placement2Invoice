@@ -9,8 +9,9 @@ from app.models import Placement, AgencySettings
 from app.schemas import PlacementOut, PlacementUpdate, UploadResponse, AgencySettingsBase, AgencySettingsOut
 from app.services.parser import parse_placement_file
 from app.config import settings
+from app.auth import require_api_key
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_api_key)])
 
 
 @router.post("/upload", response_model=UploadResponse)
@@ -37,11 +38,14 @@ async def upload_placement_sheet(file: UploadFile = File(...), db: Session = Dep
     # Insert into DB
     created = []
     for row in rows:
+        amount = row["invoice_amount"]
+        if amount is None or amount <= 0 or amount > 1_000_000:
+            raise HTTPException(422, f"Invalid invoice amount: {amount}. Must be between 0 and 1,000,000.")
         placement = Placement(
             candidate_name=row["candidate_name"],
             client_company=row["client_company"],
             job_title=row.get("job_title"),
-            invoice_amount=row["invoice_amount"],
+            invoice_amount=amount,
             start_date=row.get("start_date"),
             client_contact_name=row.get("client_contact_name"),
             client_contact_email=row["client_contact_email"],

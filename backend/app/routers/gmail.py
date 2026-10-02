@@ -10,8 +10,9 @@ from app.database import get_db
 from app.models import Placement, AgencySettings
 from app.schemas import EmailDraftResponse, ConnectionStatus
 from app.services import gmail_service
+from app.auth import require_api_key
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_api_key)])
 
 FRONTEND_URL = "http://localhost:5173"
 

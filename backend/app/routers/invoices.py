@@ -8,8 +8,9 @@ from app.models import Placement, AgencySettings
 from app.schemas import InvoiceResponse
 from app.services.pdf_generator import generate_invoice_pdf
 from app.config import settings
+from app.auth import require_api_key
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_api_key)])
 
 
 def _next_invoice_number(db: Session) -> str:
